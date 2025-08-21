@@ -1,6 +1,6 @@
 # PelOverlay
 
-A quick POC to connect to the Peloton bike's sensors w/o needing to be in a workout.
+A quick POC android foreground app to connect to the Peloton bike's sensors (runs on the peloton tablet) w/o needing to be in a workout. I was originally going to build out the overlay and a background service, but it turns out I was able to fix [grupetto](https://github.com/selalipop/grupetto), which already had a working solution.
 
 I wanted to be able to work out on my Peloton bike while watching youtube / waiting for my AI training to finish and I couldn't find a good solution.
 
@@ -25,3 +25,9 @@ How to use:
 Notes:
 - Binding is done by action so the service returns the bike binder in `onBind()`
 - We use binder `transact` with known transaction codes: 1=getRPM, 2=getPower, 5=getCurrentResistance
+
+## LICENSE and DISCLAIMER
+
+This project is not affiliated with Peloton Interactive, Inc. or any of its subsidiaries. This project is for educational and informational purposes only.
+
+The code is hereby released into the public domain.
