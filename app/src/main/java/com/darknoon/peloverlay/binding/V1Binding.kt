@@ -93,9 +93,6 @@ class V1Binding : PelotonBindingInterface {
     }
     
     override fun createConnectionIntent(): Intent {
-        // Use the same intent/action as the Java code: new Intent("com.onepeloton.affernetservice.AffernetService")
-        // setAction("com.onepeloton.affernetservice.IV1Interface")
-        // setPackage("com.onepeloton.affernetservice")
         return Intent("com.onepeloton.affernetservice.AffernetService").apply {
             action = "com.onepeloton.affernetservice.IV1Interface"
             `package` = "com.onepeloton.affernetservice"
