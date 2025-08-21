@@ -1,6 +1,10 @@
 # PelOverlay
 
-A quick POC to connect to the Peloton bike's sensors w/o needing to be in a workout
+A quick POC to connect to the Peloton bike's sensors w/o needing to be in a workout.
+
+I wanted to be able to work out on my Peloton bike while watching youtube / waiting for my AI training to finish and I couldn't find a good solution.
+
+Don't use this, use [grupetto](https://github.com/selalipop/grupetto) (I made [a PR](https://github.com/selalipop/grupetto/pull/10) there with the relevant code to get sensor data working.)
 
 ## Implemented
 - Binds to `com.onepeloton.affernetservice` using action `com.onepeloton.affernetservice.IBikeInterface` or `com.onepeloton.affernetservice.IV1Interface`
