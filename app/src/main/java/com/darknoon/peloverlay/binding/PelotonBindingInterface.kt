@@ -14,7 +14,7 @@ interface PelotonBindingInterface {
     fun createConnectionIntent(): Intent
     
     interface SensorDataCallback {
-        fun onSensorDataUpdate(rpm: Int, power: Int, resistance: Int, platform: String)
+        fun onSensorDataUpdate(bikeData: BikeData, platform: String)
         fun onSensorError(errorCode: Long)
         fun onCalibrationStatus(status: Int, success: Boolean, errorCode: Long)
     }

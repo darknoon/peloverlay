@@ -15,6 +15,7 @@ import android.provider.Settings
 import android.content.Context
 import com.darknoon.peloverlay.binding.PelotonBindingFactory
 import com.darknoon.peloverlay.binding.PelotonBindingInterface
+import com.darknoon.peloverlay.binding.BikeData
 
 class LauncherActivity : Activity() {
 
@@ -33,11 +34,11 @@ class LauncherActivity : Activity() {
 
     // Sensor data callback implementation
     private val sensorDataCallback = object : PelotonBindingInterface.SensorDataCallback {
-        override fun onSensorDataUpdate(rpm: Int, power: Int, resistance: Int, platform: String) {
+        override fun onSensorDataUpdate(bikeData: BikeData, platform: String) {
             runOnUiThread {
-                val metricsDisplay = "Platform: $platform\nRPM: $rpm\nPower: $power\nResistance: $resistance\nData: Live via callback"
+                val metricsDisplay = "Platform: $platform\nRPM: ${bikeData.rpm}\nPower: ${bikeData.power}\nResistance: ${bikeData.currentResistance}\nData: Live via callback"
                 metricsText.text = metricsDisplay
-                Log.i(TAG, "Sensor Update: platform=$platform rpm=$rpm power=$power resistance=$resistance")
+                Log.i(TAG, "Sensor Update: platform=$platform rpm=${bikeData.rpm} power=${bikeData.power} resistance=${bikeData.currentResistance}")
             }
         }
 

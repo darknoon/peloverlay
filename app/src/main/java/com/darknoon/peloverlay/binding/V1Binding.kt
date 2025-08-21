@@ -28,12 +28,8 @@ class V1Binding : PelotonBindingInterface {
             Log.i(TAG, "V1 onSensorDataChange() called")
             try {
                 if (bikeData != null) {
-                    val rpm = bikeData.rpm.toInt()
-                    val power = bikeData.power.toInt()
-                    val resistance = bikeData.currentResistance
-                    
-                    Log.i(TAG, "V1 Callback: rpm=$rpm power=$power resistance=$resistance")
-                    callback?.onSensorDataUpdate(rpm, power, resistance, platform)
+                    Log.i(TAG, "V1 Callback: bikeData received - rpm=${bikeData.rpm}, power=${bikeData.power}, resistance=${bikeData.currentResistance}")
+                    callback?.onSensorDataUpdate(bikeData, platform)
                 } else {
                     Log.w(TAG, "V1 Callback: bikeData is null")
                 }
